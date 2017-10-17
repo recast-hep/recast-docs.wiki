@@ -28,9 +28,11 @@ done
 recast-cloud make_helm_values local_deploy.yml .. local_filled.yml
 helm install ../../helm/recastchart -f local_filled.yml
 
-kubectl exec -it frontend-XXXX -- recast-frontend-admin create_db -c /secrets/config/config.yaml
-kubectl exec -it frontend-XXXX -- recast-frontend-admin fill_db -c /secrets/config/config.yaml
-kubectl exec -it control-center-XXXX -- recast-control-center-admin rebuild_catalogue -c /secrets/config/config.yaml
+kubectl exec $(kubectl get pods|grep frontend |awk '{print $1}') -- recast-frontend-admin create_db -c /secrets/config/config.yaml
+
+kubectl exec $(kubectl get pods|grep frontend |awk '{print $1}') -- recast-frontend-admin fill_db -c /secrets/config/config.yaml
+
+kubectl exec -it $(kubectl get pods|grep control-center |awk '{print $1}')  -- recast-control-center-admin rebuild_catalogue -c /secrets/config/config.yaml
 
 
 ```
