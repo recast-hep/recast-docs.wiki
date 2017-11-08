@@ -7,7 +7,6 @@ eval $(minikube docker-env)
 
 ```
 helm init
-
 ```
 
 ## For Production:
