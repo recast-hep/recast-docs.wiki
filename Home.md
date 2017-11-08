@@ -19,6 +19,8 @@ done
 recast-cloud make_helm_values local_deploy.yml .. local_filled.yml
 helm install ../../helm/recastchart -f local_filled.yml
 
+## Initialize Data
+
 kubectl exec $(kubectl get pods|grep frontend |awk '{print $1}') \
 -- recast-frontend-admin create_db -c /secrets/config/config.yaml
 
@@ -31,10 +33,6 @@ kubectl exec -it $(kubectl get pods|grep control-center |awk '{print $1}') \
 
 
 ## Switch Hostnames
-
-for x in $hostnames;do
-done
-
 for i in `seq 1 3`;do 
   openstack server unset --property landb-alias $(dig "$hostnames[$i].cern.ch|grep CNAME|awk '{print $NF}'|sed 's|.cern.ch.||');
   openstack server set --property landb-alias=$hostnames[$i] $minions[$i]
