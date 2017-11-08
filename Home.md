@@ -33,10 +33,10 @@ kubectl exec -it $(kubectl get pods|grep control-center |awk '{print $1}') \
 ## Switch Hostnames
 
 for x in $hostnames;do
-  openstack server unset --property landb-alias $(dig "$x".cern.ch|grep CNAME|awk '{print $NF}'|sed 's|.cern.ch.||');
 done
 
 for i in `seq 1 3`;do 
+  openstack server unset --property landb-alias $(dig "$hostnames[$i].cern.ch|grep CNAME|awk '{print $NF}'|sed 's|.cern.ch.||');
   openstack server set --property landb-alias=$hostnames[$i] $minions[$i]
 done
 
