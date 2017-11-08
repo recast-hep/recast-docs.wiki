@@ -8,7 +8,19 @@ eval $(minikube docker-env)
 ```
 helm init
 
+```
+
+## For Production:
+```
 hostnames=(recast-control recast-frontend-beta yadage)
+```
+
+## For Staging:
+```
+hostnames=(recast-control-staging recast-frontend-staging yadage-staging)
+```
+
+```
 minions=($(kubectl get no|grep minion|awk '{print $1}'|head -n3))
 roles=(ccnode frontendnode yadagesvcnode)
 
