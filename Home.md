@@ -50,4 +50,4 @@ oldhost=$(dig "$hostnames[$i]".cern.ch|grep CNAME|awk '{print $NF}'|sed 's|.cern
 if [ $oldhost  ]; then openstack server unset --property landb-alias $oldhost; else "no old host";fi
 openstack server set --property landb-alias=$hostnames[$i] $minions[$i]
 done
-```
+``1
