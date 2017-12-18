@@ -32,7 +32,7 @@ helm install ../../helm/recastchart -f local_filled.yml
 ```
 
 ## Initialize Data
-
+```
 kubectl exec $(kubectl get pods|grep frontend |awk '{print $1}') \
 -- recast-frontend-admin create_db -c /secrets/config/config.yaml
 
@@ -41,7 +41,7 @@ kubectl exec $(kubectl get pods|grep frontend |awk '{print $1}') \
 
 kubectl exec -it $(kubectl get pods|grep control-center |awk '{print $1}') \
 -- recast-control-center-admin rebuild_catalogue -c /secrets/config/config.yaml
-
+```
 
 
 ## Switch Hostnames
