@@ -29,6 +29,7 @@ done
 
 recast-cloud make_helm_values local_deploy.yml .. local_filled.yml
 helm install ../../helm/recastchart -f local_filled.yml
+```
 
 ## Initialize Data
 
