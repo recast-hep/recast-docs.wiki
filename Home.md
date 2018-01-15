@@ -46,7 +46,7 @@ kubectl exec -it $(kubectl get pods|grep control-center |awk '{print $1}') \
 
 ## Switch Hostnames
 ```
-for in in `seq 1 3`;do
+for i in `seq 1 3`;do
   oldhost=$(dig "$hostnames[$i]".cern.ch|grep CNAME|awk '{print $NF}'|sed 's|.cern.ch.||')
   if [ $oldhost  ]; then
     openstack server unset --property landb-alias $oldhost;
