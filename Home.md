@@ -4,6 +4,11 @@ Welcome to the recast-docs wiki!
 minikube start
 eval $(minikube docker-env)
 ```
+or create a new cluster on CERN OpenStack
+
+```
+openstack coe cluster create --name [NAME] --cluster-template kubernetes-alpha --keypair [KEYPAIR] --node-count [NODECOUNT]
+```
 
 ```
 helm init
