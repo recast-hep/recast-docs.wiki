@@ -41,15 +41,17 @@ copy into deploy.yml
 helm init
 ```
 
-## For Production:
+### For Production:
 ```
 hostnames=(recast-control recast-frontend-beta yadage)
 ```
 
-## For Staging:
+### For Staging:
 ```
 hostnames=(recast-control-staging recast-frontend-staging yadage-staging)
 ```
+
+## Setup Nodes and Deploy via Helm
 
 ```
 minions=($(kubectl get no|grep minion|awk '{print $1}'|head -n3))
