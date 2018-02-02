@@ -8,6 +8,24 @@ or create a new cluster on CERN OpenStack
 
 ```
 openstack coe cluster create --name [NAME] --cluster-template kubernetes-alpha --keypair [KEYPAIR] --node-count [NODECOUNT]
+
+manila create --share-type "Geneva CephFS Testing" --name [SHARE_NAME] cephfs [SHARE SIZE IN GB]
+manila access-allow [SHARE_NAME] cephx storage_user
+
+#get access key, monitor list, and path
+manila access-list [SHARE_NAME]|grep storage_user
+manila show [SHARE_NAME]|grep path
+
+copy into deploy.yml
+
+  CephFS:
+    Path: '[PATH]'
+    User: 'storage_user'
+    AuthKey: '[KEY]'
+    Monitors:
+    - [MONITOR1]
+    - [MONITOR2]
+    - [MONITOR3]
 ```
 
 ```
