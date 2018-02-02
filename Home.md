@@ -7,9 +7,18 @@ eval $(minikube docker-env)
 or create a new cluster on CERN OpenStack
 
 ```
-openstack coe cluster create --name [NAME] --cluster-template kubernetes-alpha --keypair [KEYPAIR] --node-count [NODECOUNT]
+you need
+- CLUSTER_NAME
+- KEYPAIR
+- NODECOUNT
+- SHARE_NAME
+- SHARE_SIZE_GB
+- SHARE_KEY
+- SHARE_MONITOR_{1..N}
 
-manila create --share-type "Geneva CephFS Testing" --name [SHARE_NAME] cephfs [SHARE SIZE IN GB]
+openstack coe cluster create --name [CLUSTER_NAME] --cluster-template kubernetes-alpha --keypair [KEYPAIR] --node-count [NODECOUNT]
+
+manila create --share-type "Geneva CephFS Testing" --name [SHARE_NAME] cephfs [SHARE_SIZE_GB]
 manila access-allow [SHARE_NAME] cephx storage_user
 
 #get access key, monitor list, and path
@@ -19,13 +28,13 @@ manila show [SHARE_NAME]|grep path
 copy into deploy.yml
 
   CephFS:
-    Path: '[PATH]'
+    Path: '[SHARE_PATH]'
     User: 'storage_user'
-    AuthKey: '[KEY]'
+    AuthKey: '[SHARE_KEY]'
     Monitors:
-    - [MONITOR1]
-    - [MONITOR2]
-    - [MONITOR3]
+    - [SHARE_MONITOR_1]
+    - [SHARE_MONITOR_2]
+    - [SHARE_MONITOR_3]
 ```
 
 ```
