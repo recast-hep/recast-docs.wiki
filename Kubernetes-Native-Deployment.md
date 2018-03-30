@@ -28,7 +28,6 @@ recast-cloud make_helm_values yad.yml|helm install ./recast-cloudutils/helm/yads
 ```
 infra.yml
 ---------
-InternalServiceType: NodePort
 ResourceRequirements: false
 Storage:
   Type: localfs
@@ -41,7 +40,6 @@ Storage:
     YadageSvcPath: /Users/lukas/Code/example/data/yadagesvc
 wflow.yml
 ---------
-InternalServiceType: NodePort
 ImageTags:
   worker: dev
   wflow_server: dev
