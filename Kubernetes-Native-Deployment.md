@@ -1,20 +1,24 @@
 make sure you have access to `kubectl` and `helm`
 
 ```
-git clone --recursive https://github.com/recast-hep/recast-cloudutils.git
-cd recast-cloudutils && pip install -e . && cd -
+git clone https://github.com/recast-hep/recast-cloudutils.git
+cd recast-cloudutils 
+git checkout dev
+git submodule update --init --recursive
+pip install -e .
+cd ..
 ```
 
 ```
-kubectl apply  -f kube-state-metrics/kubernetes
+kubectl apply  -f recast-cloudutils/kube-state-metrics/kubernetes
 kubectl create -f recast-cloudutils/helm/tiller_rbac.yml
 helm init --service-account tiller
 ```
 
 ```
-helm install ../recast-cloudutils/helm/infra -f deploy_infra/deploy.yml
+make secrets data -f ./recast-cloudutils/utils/Makefile
 
-make secrets -f ../recast-cloudutils/utils/Makefile
-recast-cloud make_helm_values wflow.yml secrets|helm install ../recast-cloudutils/helm/wflowsvc -f -
-recast-cloud make_helm_values yad.yml secrets|helm install ../recast-cloudutils/helm/yadsvc -f -
+helm install ./recast-cloudutils/helm/infra -f infra.yml
+recast-cloud make_helm_values wflow.yml|helm install ./recast-cloudutils/helm/wflowserver -f -
+recast-cloud make_helm_values yad.yml|helm install ./recast-cloudutils/helm/yadsvc -f -
 ```
