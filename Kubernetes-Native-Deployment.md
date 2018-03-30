@@ -22,3 +22,43 @@ helm install ./recast-cloudutils/helm/infra -f infra.yml
 recast-cloud make_helm_values wflow.yml|helm install ./recast-cloudutils/helm/wflowserver -f -
 recast-cloud make_helm_values yad.yml|helm install ./recast-cloudutils/helm/yadsvc -f -
 ```
+
+# Example Deployment Files
+
+```
+infra.yml
+---------
+InternalServiceType: NodePort
+ResourceRequirements: false
+Storage:
+  Type: localfs
+  HostFS:
+    CCPath: /Users/lukas/Code/example/data/controlcenter
+    FrontendPath: /Users/lukas/Code/example/data/frontend
+    WorkerPath: /Users/lukas/Code/example/data/worker
+    InfraPath: /Users/lukas/Code/example/data/infra
+    WorkflowSvcPath: /Users/lukas/Code/example/data/wflowserver
+    YadageSvcPath: /Users/lukas/Code/example/data/yadagesvc
+wflow.yml
+---------
+InternalServiceType: NodePort
+ImageTags:
+  worker: dev
+  wflow_server: dev
+  wflow_logging: dev
+files:
+  shiptarget_id_rsa: secrets/wflowserver/id_rsa
+  shiptarget_id_rsa_pub: secrets/wflowserver/id_rsa.pub
+yad.yml
+---------
+InternalServiceType: NodePort
+ResourceRequirements: false
+NodeAffinity: false
+OAuth:
+  Dummy: true
+ImageTags:
+  yadage_web: dev
+files:
+  yadage_ssl_crt: secrets/yadagesvc/ssl.crt
+  yadage_ssl_key: secrets/yadagesvc/ssl.key
+```
