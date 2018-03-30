@@ -13,6 +13,8 @@ helm init --service-account tiller
 
 ```
 helm install ../recast-cloudutils/helm/infra -f deploy_infra/deploy.yml
+
+make secrets -f ../recast-cloudutils/utils/Makefile
 recast-cloud make_helm_values wflow.yml secrets|helm install ../recast-cloudutils/helm/wflowsvc -f -
 recast-cloud make_helm_values yad.yml secrets|helm install ../recast-cloudutils/helm/yadsvc -f -
 ```
