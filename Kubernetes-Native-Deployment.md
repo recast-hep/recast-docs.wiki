@@ -33,6 +33,7 @@ kubectl run --image cern/cc7-base testing --  tail -f /dev/null
 ```
 infra.yml
 ---------
+InternalServiceType: NodePort
 ResourceRequirements: false
 Storage:
   Type: localfs
