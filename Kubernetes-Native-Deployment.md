@@ -69,6 +69,8 @@ files:
 
 For CephFS based infrastructure
 ```
+infra.yml
+-----
 InternalServiceType: NodePort
 ResourceRequirements: false
 Storage:
