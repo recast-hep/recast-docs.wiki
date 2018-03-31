@@ -65,3 +65,19 @@ files:
   yadage_ssl_crt: secrets/yadagesvc/ssl.crt
   yadage_ssl_key: secrets/yadagesvc/ssl.key
 ```
+
+For CephFS based infrastructure
+```
+InternalServiceType: NodePort
+ResourceRequirements: false
+Storage:
+  Type: cephfs
+  CephFS:
+    AuthKey: '[INSERT_KEY]'
+    Monitors:
+    - '[INSERT_MONITOR_1]'
+    - '[INSERT_MONITOR_2]'
+    - '[INSERT_MONITOR_3]'
+    Path: '[INSERT_PATH]'
+    User: '[INSERT_USER]'
+```
