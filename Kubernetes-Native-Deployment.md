@@ -23,6 +23,11 @@ recast-cloud make_helm_values wflow.yml|helm install ./recast-cloudutils/helm/wf
 recast-cloud make_helm_values yad.yml|helm install ./recast-cloudutils/helm/yadsvc -f -
 ```
 
+#sometimes it's useful to get a in-cluster container for testing
+```
+kubectl run --image cern/cc7-base testing --  tail -f /dev/null
+```
+
 # Example Deployment Files
 
 ```
