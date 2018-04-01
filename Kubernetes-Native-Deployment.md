@@ -27,6 +27,34 @@ recast-cloud make_helm_values yad.yml|helm install ./recast-cloudutils/helm/yads
 ```
 kubectl run --image cern/cc7-base testing --  tail -f /dev/null
 ```
+# Testing the Workflow Server
+
+in the incluster test image run this
+
+```
+$> cat << 'EOF' > testjob.json
+{
+  "inputURL": "",
+  "resultlist": ["delphes"],
+  "shipout_spec": {
+      "user": "root",
+      "host": "recast-backend-shiptarget.default.svc.cluster.local",
+      "port": "2022",
+      "location": "/results/workflowsvc/testjob"
+  },
+  "queue": "default",
+  "wflowtype": "yadage",
+  "workflow": "madgraph_delphes.yml",
+  "interactive": false,
+  "toplevel": "from-github/phenochain",
+  "fixed_pars": {
+      "nevents": 1000
+  }
+}
+EOF
+curl -d @test.json -X POST -H 'Content-Type: application/json' wflow-server.default.svc.cluster.local/workflow_submit
+```
+
 
 # Example Deployment Files
 
