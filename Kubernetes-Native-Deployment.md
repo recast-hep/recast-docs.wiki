@@ -38,7 +38,7 @@ $> cat << 'EOF' > testjob.json
   "resultlist": ["delphes"],
   "shipout_spec": {
       "user": "root",
-      "host": "recast-backend-shiptarget.default.svc.cluster.local",
+      "host": "wflow-shiptarget.default.svc.cluster.local",
       "port": "2022",
       "location": "/results/workflowsvc/testjob"
   },
