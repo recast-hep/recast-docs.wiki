@@ -63,6 +63,10 @@ It seems we need to make some adjustments for reaching scale on CERN openstack
 ``
 kubectl scale deploy coredns --replicas=5
 ``
+* in order to avoid having many workflow-engine flood the cluster and start wflow-jobs of resources we can restrict the scheduling of engines to a subset of nodes by setting `.Values.RestrictEngineNodes: true` in the wflow helm spec
+```
+k label node staging10-3zme6mgrpqbx-minion-3 wflowrole=engine-node
+```
 
 
 
