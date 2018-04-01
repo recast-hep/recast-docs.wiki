@@ -52,8 +52,18 @@ $> cat << 'EOF' > testjob.json
   }
 }
 EOF
-curl -d @test.json -X POST -H 'Content-Type: application/json' wflow-server.default.svc.cluster.local/workflow_submit
+curl -d @testjob.json -X POST -H 'Content-Type: application/json' wflow-server.default.svc.cluster.local/workflow_submit
 ```
+
+# Hardening the Deploy
+
+It seems we need to make some adjustments for reaching scale on CERN openstack
+
+* scale the DNS service
+``
+kubectl scale deploy coredns --replicas=5
+``
+
 
 
 # Example Deployment Files
