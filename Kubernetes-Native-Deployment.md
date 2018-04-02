@@ -67,7 +67,10 @@ kubectl scale deploy coredns --replicas=5
 ```
 k label node staging10-3zme6mgrpqbx-minion-3 wflowrole=engine-node
 ```
-
+* scale shiptarget
+```
+k scale deploy wflow-shiptarget --replicas=4
+```
 
 
 # Example Deployment Files
